@@ -1,0 +1,63 @@
+import discord
+from discord.ext import commands
+import os
+
+
+intents = discord.Intents.default()
+intents.message_content = True
+bot = commands.Bot(command_prefix="$",intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'Hemos iniciado sesión como {bot.user}')
+
+
+@bot.command()
+async def hello(ctx):
+    # 1. Crear el Embed
+    embed = discord.Embed(
+        title="👋 ¡Hola! Soy tu bot personalizado.",
+        description="Gracias por saludar. ¡Usa `$help` para ver mis comandos!",
+        color=discord.Color.blue()
+    )
+    # 2. Agregar información opcional
+    embed.add_field(name="Mi Prefijo", value="`$`", inline=True)
+    # 3. Solución: Usar .display_avatar.url para obtener siempre una URL válida
+    embed.set_footer(
+        text=f"Solicitado por {ctx.author.name}", 
+        icon_url=ctx.author.display_avatar.url # ¡CAMBIO CLAVE AQUÍ!
+    )
+    
+    # 4. Enviar el Embed
+    await ctx.send(embed=embed)
+
+
+
+@bot.command()
+async def bye(ctx):
+    await ctx.send("Goodbye🥲")
+
+
+@bot.command()
+async def vehiculo(ctx):
+    opciones = {"Vehículos eléctricos": {"Carros", "Buses", "Scooters"}, "Otras opciones":{"Caminar", "Andar en bicicleta"}}
+    await ctx.send(opciones)
+
+@bot.command()
+async def razones(ctx):
+    motivos = {"Le serías de gran ayuda al medio ambiente",
+               "Vivirías en armonía con los ecosistemas que te rodean",
+                "Cuidarías de todos los animalitos del planeta",
+                "Estarías protegiendo la salud de los que te rodean y la tuya",
+                "Podrías combatir el cambio climático",
+                "Mantendrías la belleza de la naturaleza",
+                "Preservarías los recursos naturales",
+                "Le dajarías un planeta sano y hermoso a las futuras generaciones"}
+    await ctx.send(motivos)
+
+@bot.command()
+async def organizaciones(ctx):
+    campañas = {"WWF",
+                "Greenpeace",
+                "PNUMA"}
+    await ctx.send(campañas)
